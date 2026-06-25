@@ -44,9 +44,9 @@ describe("profiles store", () => {
     expect(loadProfiles().length).toBe(1);
     expect(getProfile("claude5")?.providerId).toBe("zai");
 
-    upsertProfile({ ...fixture("claude5"), mainModel: "glm-5.1" });
+    upsertProfile({ ...fixture("claude5"), mainModel: "glm-5.2" });
     expect(loadProfiles().length).toBe(1);
-    expect(getProfile("claude5")?.mainModel).toBe("glm-5.1");
+    expect(getProfile("claude5")?.mainModel).toBe("glm-5.2");
 
     expect(removeProfile("claude5")).toBe(true);
     expect(loadProfiles()).toEqual([]);
