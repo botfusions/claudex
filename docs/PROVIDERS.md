@@ -23,7 +23,7 @@ Bundled providers and where to get keys. All have **native Anthropic-compatible*
 - **Key URL**: https://z.ai/manage-apikey/apikey-list
 - **Base URL**: `https://api.z.ai/api/anthropic`
 - **Default models**: `glm-4.7-flash` (main), `glm-4.5-flash` (small)
-- **Note**: GLM-4.7-Flash and GLM-4.5-Flash are free for all registered users, no card. Coding plan ($18/mo) unlocks GLM-5.3 and GLM-5.3-Flash.
+- **Note**: GLM-4.7-Flash and GLM-4.5-Flash are free for all registered users, no card. Coding plan ($18/mo) unlocks GLM-5.3 and GLM-5.3-Flash. ⚠️ GLM-5.3 requires **high effort level** in Claude Code (thinking always enabled, cannot be disabled).
 
 ```
 claudex add claude5 --provider zai
