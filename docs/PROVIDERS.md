@@ -10,7 +10,7 @@ Bundled providers and where to get keys. All have **native Anthropic-compatible*
 |---|---|---|
 | `coding-fast` Hızlı kod / refactor | Z.ai · `glm-4.7-flash` | DeepSeek · `deepseek-v4-flash` |
 | `refactor` Ağır refactor | MiniMax · `MiniMax-M2.7` (trial) | DeepSeek · `deepseek-v4-pro` |
-| `long-context` >200K context | Z.ai · `glm-5.2` (paid) / Z.ai `glm-4.7-flash` (free) | Moonshot · `kimi-k2.5` |
+| `long-context` >200K context | Z.ai · `glm-5.3` (paid) / Z.ai `glm-4.7-flash` (free) | Moonshot · `kimi-k2.5` |
 | `cheap-agent` Yüksek hacim agent | OpenRouter · `z-ai/glm-4.5-air:free` | DeepSeek · `deepseek-v4-flash` |
 | `vision` Multimodal | OpenRouter · `google/gemma-4-31b-it:free` | (yok bundled) |
 | `multi-agent` Orchestration | OpenRouter · `nvidia/nemotron-3-super-120b-a12b:free` | OpenRouter · `anthropic/claude-opus-4.7` |
@@ -23,7 +23,7 @@ Bundled providers and where to get keys. All have **native Anthropic-compatible*
 - **Key URL**: https://z.ai/manage-apikey/apikey-list
 - **Base URL**: `https://api.z.ai/api/anthropic`
 - **Default models**: `glm-4.7-flash` (main), `glm-4.5-flash` (small)
-- **Note**: GLM-4.7-Flash and GLM-4.5-Flash are free for all registered users, no card. Coding plan ($18/mo) unlocks GLM-5.2.
+- **Note**: GLM-4.7-Flash and GLM-4.5-Flash are free for all registered users, no card. Coding plan ($18/mo) unlocks GLM-5.3 and GLM-5.3-Flash.
 
 ```
 claudex add claude5 --provider zai
