@@ -107,7 +107,7 @@ claudex --lang en                  # İngilizce output
 | `moonshot` | Ödemeli (long-context uzmanı) | https://platform.moonshot.ai | Kimi K2.5 |
 | `openrouter` | 32 ücretsiz model | https://openrouter.ai | qwen3-coder:free |
 
-Hepsi **Anthropic-uyumlu** endpoint'lere sahip — proxy gerek yok. Detay → [docs/PROVIDERS.md](docs/PROVIDERS.md).
+NVIDIA NIM dışında hepsi **Anthropic-uyumlu** endpoint'lere sahip — proxy gerek yok. NVIDIA NIM yerel claude-code-router üzerinden çalışır. Detay → [docs/PROVIDERS.md](docs/PROVIDERS.md).
 
 ### Nasıl çalışıyor?
 

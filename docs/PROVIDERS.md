@@ -1,6 +1,6 @@
 # Providers
 
-Bundled providers and where to get keys. All have **native Anthropic-compatible** endpoints; no proxy needed.
+Bundled providers and where to get keys. All have **native Anthropic-compatible** endpoints and need no proxy, except NVIDIA NIM, which goes through a local claude-code-router.
 
 ## Use-case → Provider map
 
@@ -73,6 +73,59 @@ claudex add claude3 --provider deepseek
 ```
 claudex add claude8 --provider moonshot
 ```
+
+## NVIDIA NIM — OpenAI format (needs claude-code-router)
+
+NVIDIA (`https://integrate.api.nvidia.com/v1/chat/completions`) has no Anthropic `/v1/messages` route for
+`mistralai/mistral-large-4-1t-a52b` (returns `model not found`), so Claude Code cannot talk to it directly.
+[claude-code-router](https://github.com/musistudio/claude-code-router) v1.x translates in between:
+
+```
+nvidia (Claude Code) -> http://127.0.0.1:3456 (ccr) -> integrate.api.nvidia.com/v1/chat/completions
+```
+
+1. Add the provider to `~/.claude-code-router/config.json` and restart ccr:
+
+```json
+{ "name": "nvidia",
+  "api_base_url": "https://integrate.api.nvidia.com/v1/chat/completions",
+  "api_key": "nvapi-...",
+  "models": ["mistralai/mistral-large-4-1t-a52b"],
+  "transformer": { "use": ["strip-reasoning"] } }
+```
+
+   NVIDIA rejects ccr's `reasoning` object (`Unsupported parameter(s): reasoning`). Register a small plugin under
+   top-level `"transformers": [{ "path": "~/.claude-code-router/plugins/strip-reasoning.js" }]` (absolute path):
+
+```js
+class StripReasoning {
+  name = "strip-reasoning";
+  async transformRequestIn(req) {
+    if (req.reasoning) { delete req.reasoning; req.reasoning_effort = "high"; }
+    return req;
+  }
+}
+module.exports = StripReasoning;
+```
+
+2. Create the profile. The key asked here is ccr's local `APIKEY`, not the NVIDIA key:
+
+```
+claudex add nvidia --provider nvidia
+```
+
+3. Add these to `~/.claudex/profiles/nvidia/.env` so `/model fable|opus|sonnet|haiku` stays on NVIDIA instead of
+   falling through to ccr's default route:
+
+```
+ANTHROPIC_DEFAULT_FABLE_MODEL=nvidia,mistralai/mistral-large-4-1t-a52b
+ANTHROPIC_DEFAULT_OPUS_MODEL=nvidia,mistralai/mistral-large-4-1t-a52b
+ANTHROPIC_DEFAULT_SONNET_MODEL=nvidia,mistralai/mistral-large-4-1t-a52b
+ANTHROPIC_DEFAULT_HAIKU_MODEL=nvidia,mistralai/mistral-large-4-1t-a52b
+```
+
+Any other OpenAI-format provider works the same way: add it to ccr, then use `<ccr provider name>,<model id>`
+as the model id.
 
 ## Anthropic (Official)
 

@@ -136,6 +136,31 @@
       "lastVerified": "2026-05-01"
     },
     {
+      "id": "nvidia",
+      "displayName": "NVIDIA NIM — OpenAI format, via local claude-code-router",
+      "tier": "trial",
+      "baseUrl": "http://127.0.0.1:3456",
+      "envStyle": "anthropic",
+      "auth": {
+        "envVar": "ANTHROPIC_AUTH_TOKEN",
+        "keyUrl": "https://build.nvidia.com/settings/api-keys",
+        "needsKey": true,
+        "instructions": {
+          "tr": "NVIDIA yalnız OpenAI /chat/completions konuşur; araya claude-code-router (ccr) girer. NVIDIA key'i ccr config'ine yazılır. Buraya ccr'ın yerel APIKEY değerini gir. Kurulum: docs/PROVIDERS.md.",
+          "en": "NVIDIA only speaks OpenAI /chat/completions, so claude-code-router (ccr) sits in between. The NVIDIA key goes into the ccr config. Paste ccr's local APIKEY here. Setup: docs/PROVIDERS.md."
+        }
+      },
+      "models": [
+        { "id": "nvidia,mistralai/mistral-large-4-1t-a52b", "role": "main", "free": true, "context": 1000000, "note": "ccr 'provider,model' form. Vision + tools", "useCases": [], "pricing": null }
+      ],
+      "defaults": { "main": "nvidia,mistralai/mistral-large-4-1t-a52b", "small": "nvidia,mistralai/mistral-large-4-1t-a52b" },
+      "notes": {
+        "tr": "ccr çalışmıyorsa profil açılmaz. NVIDIA API Trial koşullarıyla sunulur; limitler doğrulanmadı.",
+        "en": "Fails if ccr is not running. Served under the NVIDIA API Trial terms; rate limits not verified."
+      },
+      "lastVerified": "2026-12-02"
+    },
+    {
       "id": "openrouter",
       "displayName": "OpenRouter — 32 ücretsiz model / 32 free models",
       "tier": "free",
