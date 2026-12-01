@@ -94,19 +94,15 @@ nvidia (Claude Code) -> http://127.0.0.1:3456 (ccr) -> integrate.api.nvidia.com/
   "transformer": { "use": ["strip-reasoning"] } }
 ```
 
-   NVIDIA rejects ccr's `reasoning` object (`Unsupported parameter(s): reasoning`). Register a small plugin under
-   top-level `"transformers": [{ "path": "~/.claude-code-router/plugins/strip-reasoning.js" }]` (absolute path):
+   ccr 1.0.73 needs two fixes for NVIDIA, both in
+   [`scripts/ccr-plugins/strip-reasoning.cjs`](../scripts/ccr-plugins/strip-reasoning.cjs):
+   - NVIDIA rejects ccr's `reasoning` object (`Unsupported parameter(s): reasoning`); the plugin maps it to
+     `reasoning_effort`.
+   - ccr turns an image inside a tool result (Claude Code's Read on a PNG) into base64 text, so the model
+     guesses the picture. The plugin moves such images into a user message after the tool messages.
 
-```js
-class StripReasoning {
-  name = "strip-reasoning";
-  async transformRequestIn(req) {
-    if (req.reasoning) { delete req.reasoning; req.reasoning_effort = "high"; }
-    return req;
-  }
-}
-module.exports = StripReasoning;
-```
+   Copy it to `~/.claude-code-router/plugins/` (`.cjs` because this repo is an ES module package; the copy may keep either extension), check it with `node strip-reasoning.cjs` (prints `ok`) and register
+   it under top-level `"transformers": [{ "path": "/absolute/path/to/strip-reasoning.js" }]`.
 
 2. Create the profile. The key asked here is ccr's local `APIKEY`, not the NVIDIA key:
 
